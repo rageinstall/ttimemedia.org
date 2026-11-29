@@ -79,9 +79,10 @@
     .link.main:hover { background: #d4ff4a; transform: translateY(-1px); }
     .link.main .where { color: #2a3300; }
     .link.main .arrow { color: var(--ink); }
-    .link.snap { border-color: #FFFC00; box-shadow: inset 0 0 0 1px rgba(255, 252, 0, 0.3); animation: snapPulse 2.4s ease-in-out infinite; }
-    .link.snap:hover { border-color: #FFFC00; box-shadow: inset 0 0 0 1px rgba(255, 252, 0, 0.6), 0 0 20px rgba(255, 252, 0, 0.5); }
-    .link.snap .name { color: #FFFC00; }
+    .link.main.snap-main { background: #FFFC00; }
+    .link.main.snap-main:hover { background: #fff94d; }
+    .snap-glow { animation: snapGlow 2.6s ease-in-out infinite; }
+    .snap-glow .tag { color: #FFFC00; }
     .link.gift { border-color: #8a2cff; box-shadow: inset 0 0 0 1px rgba(79, 172, 254, 0.35); }
     .link.gift:hover { border-color: var(--lime); box-shadow: inset 0 0 0 1px rgba(198, 244, 50, 0.5), 0 0 18px rgba(198, 244, 50, 0.45); }
     .link.app { border-color: var(--teal); box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.45), 0 0 20px rgba(45, 212, 191, 0.3); }
@@ -102,9 +103,9 @@
     .link.main .partner-line { font-size: 13px; font-weight: 700; color: var(--ink); }
     @keyframes shine { 0%, 55% { left: -40%; } 100% { left: 130%; } }
     @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(198, 244, 50, 0.25)); } 50% { filter: drop-shadow(0 0 16px rgba(198, 244, 50, 0.7)); } }
+    @keyframes snapGlow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 252, 0, 0.35)); } 50% { filter: drop-shadow(0 0 18px rgba(255, 252, 0, 0.85)); } }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-    @keyframes snapPulse { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 252, 0, 0.25), 0 0 0 rgba(255, 252, 0, 0); } 50% { box-shadow: inset 0 0 0 1px rgba(255, 252, 0, 0.6), 0 0 18px rgba(255, 252, 0, 0.45); } }
-    @media (prefers-reduced-motion: reduce) { .link { transition: none; } .link:hover { transform: none; } .glow, .glow .link.main::after, .tag, .link.snap { animation: none; } .glow { filter: drop-shadow(0 0 8px rgba(198, 244, 50, 0.45)); } }
+    @media (prefers-reduced-motion: reduce) { .link { transition: none; } .link:hover { transform: none; } .glow, .snap-glow, .glow .link.main::after, .tag { animation: none; } .glow { filter: drop-shadow(0 0 8px rgba(198, 244, 50, 0.45)); } .snap-glow { filter: drop-shadow(0 0 8px rgba(255, 252, 0, 0.5)); } }
   </style>
 </head>
 <body>
@@ -122,10 +123,12 @@
         <span class="side"><span class="tag">New Partner</span><span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
       </div>
-      <a class="link snap" href="https://snapchat.com/t/DaGedjjf" target="_blank" rel="noopener">
-        <span class="text"><span class="name">Snapchat</span><span class="where">Add me on Snapchat</span></span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
+      <div class="glow snap-glow">
+      <a class="link main snap-main" href="https://snapchat.com/t/DaGedjjf" target="_blank" rel="noopener">
+        <span class="text"><span class="name">Add me on Snapchat</span><span class="where">Streaks, behind the scenes, day-to-day</span></span>
+        <span class="side"><span class="tag">Snap Me</span><span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
+      </div>
       <a class="link gift" href="https://throne.com/lolhidominic" target="_blank" rel="noopener">
         <span class="text"><span class="name">Send me a gift</span><span class="where">My Throne wishlist</span></span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
