@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const hotels = [
+  { src: '/images/portfolio/hotel-bathtub.jpg', alt: 'Freestanding bathtub in front of floor-to-ceiling windows' },
+  { src: '/images/portfolio/hotel-lounge.jpg', alt: 'Hotel lounge with cane chairs and violins on the wall' },
+  { src: '/images/portfolio/hotel-entrance.jpg', alt: 'Hotel Fontenot entrance with gold lettering' },
+  { src: '/images/portfolio/hotel-pool.jpg', alt: 'Rooftop pool with lounge chairs' },
+  { src: '/images/portfolio/hotel-tower.jpg', alt: 'Hotel tower and entrance seen from the street' },
+  { src: '/images/portfolio/hotel-coffee.jpg', alt: 'Hotel coffee bar with wood floors and pendant lights' },
+  { src: '/images/portfolio/hotel-terrace.jpg', alt: 'Shaded terrace seating seen through bamboo leaves' },
+  { src: '/images/portfolio/hotel-bikes.jpg', alt: 'Red guest bicycles parked indoors' },
+  { src: '/images/portfolio/property-06445.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06443.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06439.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06437.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06435.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06432.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06429.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06427.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06425.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06424.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06423.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06421.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06419.jpg', alt: 'Property grounds and interior details' },
+  { src: '/images/portfolio/property-06412.jpg', alt: 'Property grounds and interior details' },
+];
+
+const food = [
+  { src: '/images/portfolio/drink-pink-cocktail.jpg', alt: 'Pink cocktail with raspberries in a martini glass' },
+  { src: '/images/portfolio/bar-measure.jpg', alt: 'Bartender measuring a pour behind the bar' },
+  { src: '/images/portfolio/food-burger.jpg', alt: 'Burger with fries and a pickle on a patio table' },
+  { src: '/images/portfolio/bar-coupe.jpg', alt: 'Cocktail being poured into a coupe glass' },
+  { src: '/images/portfolio/food-fried-chicken.jpg', alt: 'Basket of fried chicken and fries' },
+  { src: '/images/portfolio/food-chicken-salad.jpg', alt: 'Crispy chicken salad seen from above' },
+  { src: '/images/portfolio/bar-strain.jpg', alt: 'Bartender straining a cocktail into a tall glass' },
+  { src: '/images/portfolio/drink-espresso-martini.jpg', alt: 'Espresso martini on a patio table' },
+  { src: '/images/portfolio/food-spaghetti.jpg', alt: 'Spaghetti with garlic bread beside a bar menu' },
+  { src: '/images/portfolio/bar-lantern.jpg', alt: 'Fire lantern in an outdoor lounge at night' },
+  { src: '/images/portfolio/bar-menu.jpg', alt: 'Hand holding a bar menu on a patio' },
+  { src: '/images/portfolio/drink-pickle-martini.jpg', alt: 'Pickle martini on a patio table' },
+  { src: '/images/portfolio/bar-green-jersey.jpg', alt: 'Bartender in a green jersey preparing a drink' },
+  { src: '/images/portfolio/bar-cocktails-and-can.jpg', alt: 'Cocktails and a beer can on a bar top' },
+];
+
+const events = [
+  { src: '/images/portfolio/night-07153.jpg', alt: 'Performer in pink on the stairs' },
+  { src: '/images/portfolio/night-07394.jpg', alt: 'Fan raising a hand during a match' },
+  { src: '/images/portfolio/night-07288.jpg', alt: 'Mascot waving a flag outside a bar' },
+  { src: '/images/portfolio/night-07183.jpg', alt: 'Performer singing above the crowd' },
+  { src: '/images/portfolio/night-07465.jpg', alt: 'Couple posing, one kissing the other on the cheek' },
+  { src: '/images/portfolio/night-07170.jpg', alt: 'Guest smiling under blue light' },
+  { src: '/images/portfolio/night-07341.jpg', alt: 'Bartender serving fans at the window' },
+  { src: '/images/portfolio/night-07375.jpg', alt: 'Fans watching the match on a screen' },
+  { src: '/images/portfolio/night-06818.jpg', alt: 'Guest in a plaid shirt smiling outdoors' },
+  { src: '/images/portfolio/night-07512.jpg', alt: 'Man in a cap and sunglasses under blue light' },
+  { src: '/images/portfolio/con-08334.jpg', alt: 'Skeleton costume in the convention lobby' },
+  { src: '/images/portfolio/con-08343.jpg', alt: 'Octopus sculpture on a custom computer' },
+  { src: '/images/portfolio/con-08345.jpg', alt: 'Crystal warrior figure on a display table' },
+  { src: '/images/portfolio/con-08340.jpg', alt: 'Custom orange computer on a show stand' },
+  { src: '/images/portfolio/con-08349.jpg', alt: 'Signed comic art prints on a vendor table' },
+  { src: '/images/portfolio/art-eye.jpg', alt: 'Large glowing eye sculpture' },
+  { src: '/images/portfolio/art-creature.jpg', alt: 'Creature in a blacklight forest' },
+  { src: '/images/portfolio/art-pig.jpg', alt: 'Pig head wall piece with beads' },
+  { src: '/images/portfolio/art-stove.jpg', alt: 'Miniature scene on a lit stove' },
+  { src: '/images/portfolio/art-portrait.jpg', alt: 'Portrait under blue light' },
+];
+
+
+
+const sections = [
+  { id: 'hotels', title: 'Hotels and hospitality', photos: hotels },
+  { id: 'food', title: 'Food and drinks', photos: food },
+  { id: 'events', title: 'Events and nightlife', photos: events },
+].filter((s) => s.photos.length);
+---
+
+<Layout
+  title="Photography Portfolio | T-Time Media"
+  description="Hotel, food, drink and event photography by Dominic Anthony Pérignon, Los Angeles."
+  ogPath="/portfolio"
+  ogImage="/images/portfolio/hotel-bathtub.jpg"
+>
+  <Header />
+  <section>
+    <div class="wrap">
+      <h2>Portfolio</h2>
+      <p class="page-title">Photography</p>
+      <p class="lede">Photos by Dominic Anthony Pérignon, Los Angeles.</p>
+      <nav class="header-nav">
+        {sections.map((s) => <a href={`#${s.id}`} style="color:#111;">{s.title}</a>)}
+      </nav>
+      {sections.map((s) => (
+        <div id={s.id}>
+          <h2>{s.title}</h2>
+          <div style="columns:3 260px;column-gap:16px;margin:32px 0;">
+            {s.photos.map((p) => (
+              <img src={p.src} alt={p.alt} loading="lazy" style="width:100%;margin-bottom:16px;border:1px solid var(--line);" />
+            ))}
+          </div>
+        </div>
+      ))}
+      <a class="btn btn-accent" href="mailto:hello@ttimemedia.org">Book a shoot →</a>
+    </div>
+  </section>
+  <Footer />
+</Layout>
