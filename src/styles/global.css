@@ -9,7 +9,7 @@
   --accent-soft:#f1fbcf;
   --accent-dark:#4d5a0a;
   --teal:#2dd4bf;
-  --max:1080px;
+  --max:1320px;
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
