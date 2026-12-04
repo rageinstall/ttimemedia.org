@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+// Best video first. Add "sample: true" to anything no brand asked for.
+const videos = [
+  { file: 'poizon-sneakers', product: 'Poizon sneakers', type: 'Unboxing and try-on' },
+];
+---
+
+<Layout
+  title="UGC Videos | Dominic Pérignon"
+  description="Short vertical videos for brands by Dominic Anthony Pérignon, a content creator in Los Angeles."
+  ogPath="/ugc"
+  ogImage="/videos/ugc/poizon-sneakers.jpg"
+>
+  <Header />
+  <section>
+    <div class="wrap">
+      <h2>UGC</h2>
+      <p class="page-title">Videos for brands</p>
+      <p class="lede">I'm Dominic, a content creator in Los Angeles.<br />I make short, honest videos that show how a product fits into real life.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin:32px 0;">
+        {videos.map((v) => (
+          <figure style="margin:0;max-width:320px;">
+            <video controls playsinline preload="none" poster={`/videos/ugc/${v.file}.jpg`} aria-label={`${v.product}: ${v.type}`} style="width:100%;aspect-ratio:9/16;background:#000;border:1px solid var(--line);">
+              <source src={`/videos/ugc/${v.file}.mp4`} type="video/mp4" />
+            </video>
+            <figcaption style="margin-top:8px;">
+              <strong>{v.product}</strong><br />{v.type}{v.sample ? ' · Sample' : ''}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <a class="btn btn-accent" href="mailto:info@lolhidominic.com">Email me →</a>
+      <p>info@lolhidominic.com</p>
+    </div>
+  </section>
+  <Footer />
+</Layout>
