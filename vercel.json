@@ -4,9 +4,29 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "ttimemedia.org" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ttimemedia.org"
+        }
+      ],
       "destination": "https://www.ttimemedia.org/:path*",
       "permanent": true
+    },
+    {
+      "source": "/ugc",
+      "destination": "https://www.lolhidominic.com/ugc",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio",
+      "destination": "https://www.lolhidominic.com/photography",
+      "permanent": false
+    },
+    {
+      "source": "/links",
+      "destination": "https://www.lolhidominic.com/links",
+      "permanent": false
     }
   ]
 }
